@@ -1,0 +1,15 @@
+# Pastas do C# / .NET
+[Bb]in/
+[Oo]bj/
+*.db
+*.db-journal
+
+# Pastas do Angular / Node
+node_modules/
+.angular/
+dist/
+.vscode/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

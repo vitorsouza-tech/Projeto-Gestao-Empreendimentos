@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\buildMultiTargeting\GestaoEmpreendimentos.API.props" />
-</Project>

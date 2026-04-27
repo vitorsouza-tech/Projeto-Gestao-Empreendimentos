@@ -1,0 +1,42 @@
+<div *ngIf="loading">
+  <p>Carregando empreendimentos...</p>
+</div>
+
+<div *ngIf="!loading">
+  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <div style="background: #e3f2fd; padding: 15px; border-radius: 8px;">Total: {{ listaEmpreendimentos.length }}</div>
+    <div style="background: #e8f5e9; padding: 15px; border-radius: 8px;">Ativos: {{ totalAtivos }}</div>
+    <div style="background: #ffebee; padding: 15px; border-radius: 8px;">Inativos: {{ totalInativos }}</div>
+  </div>
+
+  <input type="text" placeholder="Buscar por nome..." (input)="termoBusca = $any($event.target).value" style="margin-bottom: 15px; padding: 8px; width: 300px;">
+
+  <table *ngIf="listaFiltrada.length > 0" border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background: #f2f2f2">
+        <th>Nome</th>
+        <th>CNPJ</th>
+        <th>Status</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of listaFiltrada">
+        <td>{{ emp.nome || $any(emp).Nome }}</td>
+        <td>{{ emp.cnpj || $any(emp).CNPJ }}</td>
+        <td>
+          <span [style.color]="(emp.ativo || $any(emp).Ativo) ? 'green' : 'red'">
+            {{ (emp.ativo || $any(emp).Ativo) ? 'Ativo' : 'Inativo' }}
+          </span>
+        </td>
+        <td>
+          <button (click)="alterarStatus(emp)">Alterar Status</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="listaFiltrada.length === 0" style="text-align: center; padding: 20px; color: #666; background: #f9f9f9; border: 1px dashed #ccc; margin-top: 10px;">
+    <p>⚠️ Nenhum empreendimento encontrado para o termo: <strong>"{{ termoBusca }}"</strong></p>
+  </div>
+</div>
