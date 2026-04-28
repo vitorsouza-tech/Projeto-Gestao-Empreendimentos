@@ -1,42 +1,58 @@
-<div *ngIf="loading">
+<div *ngIf="loading" class="loading-state">
   <p>Carregando empreendimentos...</p>
 </div>
 
-<div *ngIf="!loading">
-  <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-    <div style="background: #e3f2fd; padding: 15px; border-radius: 8px;">Total: {{ listaEmpreendimentos.length }}</div>
-    <div style="background: #e8f5e9; padding: 15px; border-radius: 8px;">Ativos: {{ totalAtivos }}</div>
-    <div style="background: #ffebee; padding: 15px; border-radius: 8px;">Inativos: {{ totalInativos }}</div>
+<div *ngIf="!loading" class="main-container">
+  
+  <h1 class="header-title">Gestão de Empreendimentos</h1>
+
+  <div class="dashboard-grid">
+    <div class="card total">
+      <span class="label">Total</span>
+      <span class="value">{{ listaEmpreendimentos.length }}</span>
+    </div>
+    <div class="card ativos">
+      <span class="label">Ativos</span>
+      <span class="value">{{ totalAtivos }}</span>
+    </div>
+    <div class="card inativos">
+      <span class="label">Inativos</span>
+      <span class="value">{{ totalInativos }}</span>
+    </div>
   </div>
 
-  <input type="text" placeholder="Buscar por nome..." (input)="termoBusca = $any($event.target).value" style="margin-bottom: 15px; padding: 8px; width: 300px;">
+  <div class="search-container">
+    <input type="text" 
+           placeholder="Buscar por nome..." 
+           (input)="aoDigitar($event)">
+  </div>
 
-  <table *ngIf="listaFiltrada.length > 0" border="1" style="width: 100%; border-collapse: collapse;">
+  <table *ngIf="listaFiltrada.length > 0" class="styled-table">
     <thead>
-      <tr style="background: #f2f2f2">
+      <tr>
         <th>Nome</th>
         <th>CNPJ</th>
         <th>Status</th>
-        <th>Ação</th>
+        <th>Ações</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let emp of listaFiltrada">
-        <td>{{ emp.nome || $any(emp).Nome }}</td>
+        <td class="bold-text">{{ emp.nome || $any(emp).Nome }}</td>
         <td>{{ emp.cnpj || $any(emp).CNPJ }}</td>
         <td>
-          <span [style.color]="(emp.ativo || $any(emp).Ativo) ? 'green' : 'red'">
+          <span [class]="(emp.ativo || $any(emp).Ativo) ? 'badge-success' : 'badge-danger'">
             {{ (emp.ativo || $any(emp).Ativo) ? 'Ativo' : 'Inativo' }}
           </span>
         </td>
         <td>
-          <button (click)="alterarStatus(emp)">Alterar Status</button>
+          <button class="btn-action" (click)="alterarStatus(emp)">Alterar Status</button>
         </td>
       </tr>
     </tbody>
   </table>
 
-  <div *ngIf="listaFiltrada.length === 0" style="text-align: center; padding: 20px; color: #666; background: #f9f9f9; border: 1px dashed #ccc; margin-top: 10px;">
-    <p>⚠️ Nenhum empreendimento encontrado para o termo: <strong>"{{ termoBusca }}"</strong></p>
+  <div *ngIf="listaFiltrada.length === 0" class="empty-state">
+    <p>⚠️ Nenhum empreendimento encontrado para: <strong>"{{ termoBusca }}"</strong></p>
   </div>
 </div>

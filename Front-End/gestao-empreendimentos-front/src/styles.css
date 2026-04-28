@@ -1,32 +1,221 @@
+/* 1. Base e Tipografia */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 20px;
-  background-color: #f8f9fa;
-  color: #333;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; /* Fonte mais moderna */
+  padding: 40px; /* Mais espaço para o conteúdo "respirar" */
+  background-color: #f1f5f9; /* Um cinza azulado mais elegante que o f8f9fa */
+  color: #1e293b; /* Cinza grafite, menos agressivo que o #333 */
 }
 
+/* 2. Tabela Estilo Card */
 table {
+  width: 100%;
   background: white;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  border-radius: 4px;
+  border-collapse: separate; /* Permite arredondar bordas com sombra */
+  border-spacing: 0;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* Sombra suave */
+  border-radius: 12px; /* Bordas mais arredondadas (estilo moderno) */
   overflow: hidden;
-  border: none !important;
+  border: none;
 }
 
-th, td {
-  padding: 12px 15px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+/* 3. Cabeçalho da Tabela */
+th {
+  background-color: #f8fafc;
+  color: #64748b; /* Texto em caixa alta e cinza claro */
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 16px 24px;
+  border-bottom: 2px solid #e2e8f0;
 }
 
+/* 4. Linhas da Tabela */
+td {
+  padding: 16px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none; /* Tira a linha da última linha da tabela */
+}
+
+tr:hover td {
+  background-color: #f8fafc; /* Efeito visual ao passar o mouse */
+  transition: 0.2s;
+}
+
+/* 5. Botões Profissionais */
 button {
   cursor: pointer;
-  border: 1px solid #ccc;
-  padding: 5px 10px;
-  border-radius: 4px;
-  transition: 0.3s;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 button:hover {
-  filter: brightness(0.9);
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px); /* Pequeno pulo para cima ao hover */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
+
+/* 6. Classes Extras (Para você usar no HTML) */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 9999px; /* Pílula */
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-ativo {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-inativo {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Container que agrupa o topo */
+.header-container {
+  margin-bottom: 30px;
+}
+
+/* Deixa os cards um do lado do outro */
+.summary-widgets {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+/* Estilo do Card individual */
+.widget {
+  background: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  min-width: 120px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  border-left: 5px solid #ddd;
+}
+
+.widget.blue { border-left-color: #007bff; }
+.widget.green { border-left-color: #28a745; }
+.widget.red { border-left-color: #dc3545; }
+
+.widget-label { font-size: 0.8rem; color: #666; display: block; }
+.widget-value { font-size: 1.4rem; font-weight: bold; }
+
+/* Barra de busca mais limpa */
+.toolbar {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.search-box input {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+/* Container Principal */
+.main-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* H1 Estilizado e Centralizado */
+.header-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 40px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+/* Detalhe moderno embaixo do H1 */
+.header-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  border-radius: 2px;
+}
+
+/* Grid de Cards */
+.dashboard-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card.total { background: #eff6ff; border-top: 5px solid #3b82f6; }
+.card.ativos { background: #f0fdf4; border-top: 5px solid #22c55e; }
+.card.inativos { background: #fef2f2; border-top: 5px solid #ef4444; }
+
+.label { display: block; color: #64748b; font-size: 0.9rem; font-weight: 600; }
+.value { font-size: 1.8rem; font-weight: 800; color: #1e293b; }
+
+/* Campo de Busca */
+.search-container input {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 25px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-container input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+/* Badges de Status (Pílulas) */
+.badge-success, .badge-danger {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+
+/* Botão de Ação */
+.btn-action {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-action:hover { background: #f8fafc; border-color: #3b82f6; color: #3b82f6; }
